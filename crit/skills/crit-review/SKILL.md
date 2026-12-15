@@ -14,8 +14,8 @@ Report an unavailable review before sharing a preview.
 When the user starts Crit for the chat, call `crit_mode` with action `on`. Reuse the returned
 `conversation_handle`, if any, only in this chat. Pass it to mode calls, `review_screenshot`,
 `show_crit_preview` and `save_review_feedback`. Check status on later turns. While enabled,
-review each new or edited visual artifact, even small edits. Start each new change on the
-active Crit version. For “Crit off”, call action `off` and stop automatic reviews and saves.
+review each new or edited visual artifact, even small edits. Start each new piece of work on
+the active Crit version and keep its version for every later review of that work. For “Crit off”, call action `off` and stop automatic reviews and saves.
 A one-time review leaves mode unchanged. Ordinary chat needs no review.
 
 ## 1. Render privately
@@ -37,15 +37,17 @@ state; measure in DevTools at the same size.
 screenshot:
 
 - `brief`: audience, purpose, what changed and why, and the explicit requirements (the user's
-  words, the design system, approved earlier decisions).
+  words, the design system, approved earlier decisions). Say what changed, but never tell Crit to
+  skip parts of the screen: scope tells Crit what is new, not what to ignore. Claim only the
+  interactions you actually tested, and say how you tested them.
 - `viewport`: CSS width x height plus state, for example `1440x900, default; menu open`.
 - `visible_text`: the rendered words of the affected regions, including small captions, helper
   text and footers. Check it against the render, not only the source.
 - `measurements`: the numbers below, in CSS px.
 
 Run this in the page (Playwright `page.evaluate` or the DevTools console) after editing the
-selectors. For each match it prints the label, computed font, bounding box, corner radius, and the
-contrast of its text (and of its placeholder, for inputs) against the nearest opaque background. For
+selectors. For each match it prints the label, computed font, bounding box, corner radius,
+`user-select` (whether its text can be highlighted), and the contrast of its text (and of its placeholder, for inputs) against the nearest opaque background. For
 a rounded element inside a rounded container it adds the container's radius, the insets (top
 right bottom left) between their border edges, and whether the arc centers coincide at the
 nearest corner. It assumes all four corners share a radius.
@@ -89,7 +91,7 @@ nearest corner. It assumes all four corners share a radius.
       selector, label: (el.innerText || el.value || el.ariaLabel || "").trim().slice(0, 60),
       font: `${s.fontStyle} ${s.fontWeight} ${s.fontSize}/${s.lineHeight} ${s.fontFamily}`,
       top: n(r.top), bottom: n(r.bottom), height: n(r.height), left: n(r.left), right: n(r.right),
-      radius: `${n(rx)} ${n(ry)}`, contrast: contrast(s.color, background(el)),
+      radius: `${n(rx)} ${n(ry)}`, userSelect: s.userSelect, contrast: contrast(s.color, background(el)),
     };
     if (el.placeholder) {
       row.placeholderContrast = contrast(getComputedStyle(el, "::placeholder").color, background(el));
@@ -152,16 +154,24 @@ server restarted; upload the render again and submit it.
 ## 4. Verify, fix and review again
 
 Check each finding against the render and your measurements before acting on it, since Crit can
-misread a screenshot. Fix the observed blockers within the requested scope. Re-render the same
-viewports and states, measure again, upload again and call `review_screenshot` with `version_id`
-set to the first review's version so the results compare, then `get_review` as before. Repeat
-until no confirmed blocker remains.
+misread a screenshot. Fix every confirmed finding that isn't extremely minor, blocking or not,
+including ones that predate your change. When you leave a confirmed finding unfixed on purpose,
+put a short code comment at that spot saying why, so later agents and reviews see the decision;
+Crit keeps no record of it. Keep a separate list of the fixes outside the change you were asked
+to make. Re-render the same viewports and states, measure again, upload again and
+call `review_screenshot` with `version_id` set to the first review's version so the results
+compare, then `get_review` as before. Repeat until no confirmed finding that you mean to fix
+remains. If `get_review` returns `newer_version_id`, tell the user instead of switching versions
+in the middle of the work.
 
 ## 5. Report
 
-Before the final handoff, give the Crit version, the substantive findings and what you changed,
-and what remains unverified (unavailable measurements, states or widths you did not render,
-findings you disputed). Report a failed or unavailable review before sharing a preview.
+Before the final handoff, give the Crit version, the substantive findings and what you changed.
+List fixes outside the requested change under their own heading, so the user knows everything you
+touched. Name each finding you left unfixed and why: extremely minor, disputed against the render,
+or needs the user's decision. Then say what remains unverified (unavailable measurements, states
+or widths you did not render, interactions you did not test). Report a failed or unavailable review
+before sharing a preview.
 
 If the host supports MCP Apps, call `show_crit_preview` on the completed review in chat
 mode. This displays the reviewed image and findings without another upload or model call.
