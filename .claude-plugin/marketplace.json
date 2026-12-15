@@ -3,7 +3,7 @@
   "owner": {
     "name": "Sutro"
   },
-  "description": "Sutro's internal plugins for coding agents.",
+  "description": "Sutro's plugins for Claude Code and Codex.",
   "plugins": [
     {
       "name": "crit",
