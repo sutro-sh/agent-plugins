@@ -4,7 +4,7 @@ Plugins from Sutro for Claude Code and Codex.
 
 ## Crit
 
-Crit is a hosted service that reviews visual work, such as web pages and interfaces, against a design rubric before you hand it over.
+Crit reviews visual work, such as web pages and interfaces, against a design rubric before you hand it over.
 
 ### Claude Code
 
@@ -27,7 +27,7 @@ codex plugin add crit@sutro
 
 ### Access
 
-You sign in with Google the first time a Crit tool runs. Crit is in private preview, and access is by invitation only.
+Crit works without signing in: your agent has a subagent review its work against Crit's default rubric. To get your own Crit, which learns from the feedback you save, sign in with Google when your agent offers it. Hosted Crit is in private preview, and sign-in is by invitation only.
 
 ## Source
 
