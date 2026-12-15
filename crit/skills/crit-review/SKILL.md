@@ -47,7 +47,7 @@ screenshot:
 
 Run this in the page (Playwright `page.evaluate` or the DevTools console) after editing the
 selectors. For each match it prints the label, computed font, bounding box, corner radius,
-`user-select` (whether its text can be highlighted), and the contrast of its text (and of its placeholder, for inputs) against the nearest opaque background. For
+`user-select` (whether its text can be highlighted), and the contrast of its text (and of its placeholder, for inputs) against its background, compositing translucent text and background layers over white. For
 a rounded element inside a rounded container it adds the container's radius, the insets (top
 right bottom left) between their border edges, and whether the arc centers coincide at the
 nearest corner. It assumes all four corners share a radius.
@@ -61,21 +61,28 @@ nearest corner. It assumes all four corners share a radius.
     ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1);
     return [...ctx.getImageData(0, 0, 1, 1).data];
   };
-  const lum = c => {
-    const [r, g, b] = rgba(c).slice(0, 3)
+  const paint = colours => {  // composite colours over white, back to front, as opaque sRGB bytes
+    ctx.fillStyle = "white"; ctx.fillRect(0, 0, 1, 1);
+    for (const c of colours) { ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); }
+    return [...ctx.getImageData(0, 0, 1, 1).data];
+  };
+  const lum = bytes => {
+    const [r, g, b] = bytes.slice(0, 3)
       .map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
-  const contrast = (fg, bg) => {
-    const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
-    return n((hi + 0.05) / (lo + 0.05));
-  };
-  const background = el => {  // nearest ancestor-or-self with an opaque background colour
+  const layers = el => {  // background colours from the nearest opaque ancestor-or-self down to el
+    const found = [];
     for (; el; el = el.parentElement) {
       const c = getComputedStyle(el).backgroundColor;
-      if (rgba(c)[3] > 0) return c;
+      found.unshift(c);
+      if (rgba(c)[3] === 255) break;
     }
-    return "white";
+    return found;
+  };
+  const contrast = (fg, el) => {
+    const bg = layers(el), [hi, lo] = [lum(paint([...bg, fg])), lum(paint(bg))].sort((a, b) => b - a);
+    return n((hi + 0.05) / (lo + 0.05));
   };
   const radius = el => {  // used corner radius [x, y], scaled down like CSS when corners overlap
     const r = el.getBoundingClientRect(), [h, v = h] = getComputedStyle(el).borderTopLeftRadius.split(" ");
@@ -91,10 +98,10 @@ nearest corner. It assumes all four corners share a radius.
       selector, label: (el.innerText || el.value || el.ariaLabel || "").trim().slice(0, 60),
       font: `${s.fontStyle} ${s.fontWeight} ${s.fontSize}/${s.lineHeight} ${s.fontFamily}`,
       top: n(r.top), bottom: n(r.bottom), height: n(r.height), left: n(r.left), right: n(r.right),
-      radius: `${n(rx)} ${n(ry)}`, userSelect: s.userSelect, contrast: contrast(s.color, background(el)),
+      radius: `${n(rx)} ${n(ry)}`, userSelect: s.userSelect, contrast: contrast(s.color, el),
     };
     if (el.placeholder) {
-      row.placeholderContrast = contrast(getComputedStyle(el, "::placeholder").color, background(el));
+      row.placeholderContrast = contrast(getComputedStyle(el, "::placeholder").color, el);
     }
     let box = el.parentElement;  // nearest rounded ancestor
     while (box && !radius(box)[0]) box = box.parentElement;
