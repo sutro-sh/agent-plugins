@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crit": {
+      "type": "http",
+      "url": "https://crit.sutro.sh/mcp"
+    }
+  }
+}

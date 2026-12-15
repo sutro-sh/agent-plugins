@@ -1,0 +1,20 @@
+{
+  "name": "sutro",
+  "interface": {
+    "displayName": "Sutro"
+  },
+  "plugins": [
+    {
+      "name": "crit",
+      "source": {
+        "source": "local",
+        "path": "./crit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

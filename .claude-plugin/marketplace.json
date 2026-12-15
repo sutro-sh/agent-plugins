@@ -1,0 +1,14 @@
+{
+  "name": "sutro",
+  "owner": {
+    "name": "Sutro"
+  },
+  "description": "Sutro's internal plugins for coding agents.",
+  "plugins": [
+    {
+      "name": "crit",
+      "source": "./crit",
+      "description": "Review visual work with Sutro's hosted Crit before you hand it over."
+    }
+  ]
+}

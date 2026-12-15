@@ -1,0 +1,19 @@
+{
+  "name": "crit",
+  "version": "0.1.0",
+  "description": "Review visual work with Sutro's hosted Crit before you hand it over.",
+  "author": {
+    "name": "Sutro"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Crit",
+    "shortDescription": "Review visual work with Sutro's hosted Crit before you hand it over.",
+    "developerName": "Sutro",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Review this page with Crit before you hand it over"
+    ]
+  }
+}
