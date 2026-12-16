@@ -35,6 +35,8 @@ Review the rendered website, product interface, or motion piece against the curr
 | Check | Fail when |
 |---|---|
 | Visual restraint | A single surface layers badges, overlines, gradient text, icons, or other accents until several things demand attention at once. Flag decorative window chrome, glowing backgrounds, protruding card tabs, and stacked borders, tints, or shadows when they add emphasis without clarifying structure. Judge the accumulation across the entire screen. Inspect individual flourishes too. A border, glow, gradient, or animation fails when it serves only as decoration and the reviewer can identify no role in orienting the user, conveying state, directing attention, or expressing the requested identity. |
+| Hierarchy without reading | When viewed at thumbnail size or with text blurred, the primary element, secondary information and major groups become indistinguishable. |
+| Composition across sections | On a landing page or other long-form page, consecutive sections repeat the same arrangement, scale and density despite serving different purposes, so the page has no discernible progression or focal moments. Peer sections of a product screen, such as settings groups, can share one structure. |
 | Information density | At normal display size, the reader has to parse every label, status, or illustration to tell the options apart or understand the main takeaway. In a dense section, make the first scan work through headings and short summaries. Group supporting details so a closer read adds specific evidence. Flag detail that repeats the summary, competes with the headings, or becomes unreadable at a supported width. |
 | Dividers and accent borders | A divider duplicates a nearby border, compensates for weak grouping, or appears above and below content that already reads as a group. A left-edge stripe adds decoration without a clear purpose or repeats a state already clear from its label, marker, fill, or outline. A heavy outline used for surface depth competes with the content. Keep structural lines and control boundaries that communicate a relationship, state, or affordance. |
 | Proportionate emphasis | A supporting result, oversized number, or floating card pulls attention away from the main example. Identical card sizing or framing gives the primary workspace and secondary details equal prominence. The key outcome is buried or visually detached from the thing that produced it. Flag nested or repeated bordered cards when a layer contributes no grouping or identical frames obscure which workspace or action is primary. Use typographic hierarchy and spacing where they make that structure clear. |
@@ -92,6 +94,8 @@ Use these checks for product screens and workflows. Establish what the user came
 | Check | Fail when |
 |---|---|
 | Progressive disclosure | Advanced or infrequently used choices crowd the first step, or information needed to make a decision appears only after the user commits. Check what a person needs to see at each stage of the task. In a focused action sheet, flag unrelated management actions or instructions that crowd the immediate choice. Keep consequential scope and expiry information visible when sharing a link. |
+| Information at the point of decision | A user must remember information from a previous screen or switch between views to make a decision that depends on that information. |
+| Purposeful interruption | A modal interrupts a routine task that could be completed in place without losing context or introducing risk. |
 | Expectations and progress | Before a consequential action, the user cannot tell what will happen, which items it affects, or what they will need to do next. During a longer flow, the interface makes it hard to tell which stage is current, what is complete, or what still needs attention. |
 | Fit for the user's situation | The screen demands avoidable effort given the task and audience. For example, a reviewer under time pressure has to read a long checklist to find what needs attention, or a first-time user is expected to understand terms the interface has yet to explain. Ground the finding in the brief or the visible workflow. Check whether the combination of palette, typography, surfaces, and ornament fits the product and its audience. Flag a stock visual treatment when it miscommunicates the domain or gets in the way of the work. Familiar motifs alone cannot establish a failure. |
 | Consistent interaction behavior | Equivalent controls behave differently across screens without a visible cue, such as a card that opens details in one context and commits an action in another. Compare actual behavior for the same action and state. |
@@ -100,6 +104,8 @@ Use these checks for product screens and workflows. Establish what the user came
 
 | Check | Fail when |
 |---|---|
+| Visual specificity | A marketing page could belong to an unrelated company after changing its logo and copy. Its imagery, composition and visual devices communicate nothing distinctive about the subject. A familiar layout alone does not fail this check. |
+| First viewport | The opening screen spends so much space establishing a mood that the visitor cannot understand the product, see meaningful evidence of its value, or identify the next action. |
 | The example shows the work | A graphic or scene explains the workflow in copy while its interface shows no corresponding input, decision, change, or result. |
 | The output follows from the input | A field, classification, or decision conflicts with the visible example, or the UI implies the product knows or can do something outside the supplied capabilities. |
 | Product terminology and metric sources | A plausible-looking example changes what the product actually reports, such as replacing confidence with disagreement. A metric label names one measure while the value comes from a different test, data source, or workflow stage. |
@@ -126,6 +132,8 @@ Use this section when the review calls for testing a flow or checking how the de
 
 ### Live interaction and accessibility
 
+For a streaming chat, test a reply longer than the viewport. Scroll back during generation, then return to the latest text while more is arriving. For **Stable neighboring layout and help**, track a visible line as older messages load above it, images appear, or code blocks expand. Check whether stopping or retrying a reply unexpectedly moves the reader. Use a live test, a recording, or measured positions over time. A single screenshot leaves scroll behavior unverified.
+
 | Check | Fail when |
 |---|---|
 | Keyboard behavior | A pointer action has no keyboard path, focus lands on hidden content, the focused indicator is hard to see, or tab order differs from the expected reading order. A sticky surface obscures the focused control or anchor destination after scrolling. Global shortcuts intercept keys used by an input, menu, or dialog. |
@@ -140,6 +148,9 @@ Use this section when the review calls for testing a flow or checking how the de
 | State transitions and recovery | A real loading, empty, error, disabled, or completed state leaves a user stranded. A disabled control still fires, a repeat submission can duplicate work, or a promised result fails after completion. A local failure makes unrelated work unusable. A known value has to be retyped without purpose, or a context-derived default cannot be corrected. |
 | Destructive actions | A permanent action can run without a clear consequence or confirmation, or a reversible action gives the user no practical undo where needed. Check that the confirmation names the action and affected item. |
 | Stable neighboring layout and help | Editing a field or expanding settings moves nearby controls unexpectedly. Fonts, images, or async content replace placeholders and shift active controls or the reading position. Hover or selection changes a label's width, or changing numbers push adjacent content. Contextual help covers a control, flickers, or still describes the previous field after a quick pointer or keyboard move. |
+| Start of a streamed reply | Sending a prompt leaves the start of the reply behind the composer, or the first few lines push the prompt out of view while space is available. In a long thread, the new turn should settle near the top with some previous context when space permits. Let the answer fill the space below before scrolling. |
+| Reader control during streaming | The newest line slips below the viewport while the reader is following the reply. Incoming text pulls the reader back to the end after they scroll away, select text, navigate with the keyboard, or jump to a search result. Updates clear a selection or steal keyboard focus. |
+| Return to the latest reply | A reader looking back has no cue that a reply is streaming or new content has arrived below. There is no easy way to return to the latest text, or returning to the end fails to resume following the reply. |
 | Access during background work | Starting a run disables the route to its status, details, or relevant controls while it is in progress. |
 | Spatial canvas navigation | A canvas with content beyond the viewport only scrolls in one direction, or supported pan and zoom gestures are unavailable. An essential action depends on a drag with no usable alternative. |
 | Switching views and versions | Switching views or refreshing briefly shows unstyled content, the wrong theme, or an incorrect initial control state. Switching comparison versions unexpectedly resets the scenario, data, or lifecycle state being compared. |
@@ -155,6 +166,18 @@ Use this section when the review calls for testing a flow or checking how the de
 | Change-scoped regressions | A change weakens approved behavior, including a shared component's other consumers or a layout at another width. A measured load or interaction is materially slowed by avoidable asset loading, large rendered lists, heavy effects, or off-screen work. Use a trace or comparable runs to identify the cause and distinguish new regressions from existing issues. |
 
 For a code-backed finding, cite the location and relevant implementation. State whether the result was reproduced, follows directly from the code, or still needs runtime verification. A close visual match in a screenshot supports an appearance finding. Source and runtime evidence establish how the effect was built.
+
+## Examples from visual annotations
+
+Use these examples to interpret the existing checks. Score each issue once under the most relevant check.
+
+- **Icon tiles above headings.** Repeating a colored square with a sparkle above every feature adds no information. Distinct service icons can help people find an integration.
+- **Flat type hierarchy.** A consistent scale can still leave headings, descriptions and metadata hard to tell apart. A single size can work when weight and spacing separate the roles.
+- **Unbalanced opening columns.** A long column beside a short introduction can leave an accidental gap that disconnects the next section. Keep asymmetry that draws attention to the subject.
+- **Placeholder-style illustrations.** Generic shapes can obscure how a product works when they stand in for a demonstration. Keep a diagram that explains the workflow or abstract art that fits the brief.
+- **Cards flush against scroller edges.** Check the first and last cards at the two scroll limits. A missing inset can clip a card or break alignment with the heading. An edge-to-edge gallery can be intentional.
+- **Tight leading.** Judge the rendered face, line length and density together. Closely spaced lines can make it hard to track a long paragraph even when the same leading works for a short heading.
+- **Clipped popovers.** Inspect open menus, dropdowns and tooltips inside scrolling panels. Flag content cut off by the panel. A menu that opens above its trigger and keeps all options reachable is fine. A screenshot with the control closed leaves clipping unverified.
 
 ## Report the findings
 
