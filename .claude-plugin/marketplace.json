@@ -8,7 +8,7 @@
     {
       "name": "crit",
       "source": "./crit",
-      "description": "Review visual work with Sutro's hosted Crit before you hand it over."
+      "description": "Get design guidance before building and review the result with Sutro's Crit."
     }
   ]
 }
