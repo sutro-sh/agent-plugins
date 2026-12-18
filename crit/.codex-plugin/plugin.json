@@ -1,6 +1,6 @@
 {
   "name": "crit",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Get design guidance before building and review the result with Sutro's Crit.",
   "author": {
     "name": "Sutro"

@@ -387,7 +387,7 @@ is active. A saved annotation alone cannot wake a stopped chat.
 
 ## Saving feedback
 
-Save to the intended judge in the hosted Crit workspace on https://crit.sutro.sh. A local Design
+Save to the intended judge in the hosted Crit workspace on https://withcrit.com. A local Design
 Judge can have an identically named Crit. Local saves stay on that device. Never silently switch
 to another workspace or upload old local notes.
 

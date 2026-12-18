@@ -2,7 +2,7 @@
   "mcpServers": {
     "crit": {
       "type": "http",
-      "url": "https://crit.sutro.sh/mcp"
+      "url": "https://withcrit.com/mcp"
     }
   }
 }
