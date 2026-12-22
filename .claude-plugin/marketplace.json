@@ -1,14 +1,14 @@
 {
-  "name": "sutro",
+  "name": "crit",
   "owner": {
     "name": "Sutro"
   },
-  "description": "Sutro's plugins for Claude Code and Codex.",
+  "description": "Crit plugins for Claude Code and Codex.",
   "plugins": [
     {
       "name": "crit",
       "source": "./crit",
-      "description": "Get design guidance before building and review the result with Sutro's Crit."
+      "description": "Get design guidance before building and review the result with Crit."
     }
   ]
 }

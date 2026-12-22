@@ -1,7 +1,7 @@
 {
   "name": "crit",
-  "version": "0.8.0",
-  "description": "Get design guidance before building and review the result with Sutro's Crit.",
+  "version": "0.9.1",
+  "description": "Get design guidance before building and review the result with Crit.",
   "author": {
     "name": "Sutro"
   },
@@ -9,6 +9,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Crit",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "shortDescription": "Get design guidance before building and review the result with Crit.",
     "developerName": "Sutro",
     "category": "Productivity",

@@ -1,7 +1,7 @@
 {
-  "name": "sutro",
+  "name": "crit",
   "interface": {
-    "displayName": "Sutro"
+    "displayName": "Crit"
   },
   "plugins": [
     {

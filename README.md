@@ -1,34 +1,25 @@
-# Sutro agent plugins
+# Crit
 
-Plugins from Sutro for Claude Code and Codex.
+Review a design in Claude Code or Codex. Open your project, choose a page and tell Crit what someone should be able to do there. For example, “Review the share dialog. Is it clear how to send the invitation?”
 
-## Crit
+## Install Crit
 
-Crit reviews visual work, such as web pages and interfaces, against a design rubric before you hand it over.
+- In Claude Code, run `/plugin marketplace add sutro-sh/agent-plugins`, then `/plugin install crit` and `/reload-plugins`.
+- In Codex, run `codex plugin marketplace add sutro-sh/agent-plugins`. Open `/plugins` and select **Crit**, or run `codex plugin add crit --marketplace crit`. Restart Codex.
 
-### Claude Code
+Return to your original conversation. Use the built-in rubric locally or sign in through the browser to review with your workspace’s published Crit. Access to the hosted preview is by invitation. Hosted reviews send the screenshot and brief to Crit. A review alone leaves your source untouched.
 
-```
-/plugin marketplace add sutro-sh/agent-plugins
-/plugin install crit@sutro
-```
+## Review a design
 
-### Codex
+When you ask ChatGPT or Claude to build or improve a design, the agent shows the first stable draft in chat, then Crit shows checks as they run. Passing checks and early flags appear together when scores stream in. Each revision is visible during its recheck. Your agent automatically fixes verified issues in scope and checks the revised design using the same rubric version. With Crit on, compare **Before** and **After** and use **Undo** or **Redo** for a linked edit. With only a screenshot, the agent can show a corrected preview. For a review alone, you can choose **Request fix** on a finding. Generated requests are never saved as your feedback.
 
-```
-codex plugin marketplace add sutro-sh/agent-plugins
-```
+Say “Crit on” for design guidance and automatic reviews in this chat. With feedback enabled, your comments and screenshots go to your workspace and may be visible to teammates. Say “Crit off” to stop.
 
-Then install Crit from `/plugins`, or run:
+## Switch from the Sutro marketplace
 
-```
-codex plugin add crit@sutro
-```
+If you installed `crit@sutro`, check that the old marketplace points to `sutro-sh/agent-plugins` and has no other plugins you need. For a user-level install, remove the old entry before following [Install Crit](#install-crit).
 
-### Access
+- In Claude Code, run `claude plugin uninstall --keep-data crit@sutro`, then `claude plugin marketplace remove sutro`.
+- In Codex, run `codex plugin remove crit@sutro`, then `codex plugin marketplace remove sutro`.
 
-Crit works without signing in: your agent has a subagent review its work against Crit's default rubric. To get your own Crit, which learns from the feedback you save, sign in with Google when your agent offers it. Hosted Crit is in private preview, and sign-in is by invitation only.
-
-## Source
-
-The source lives in Sutro's private monorepo. It is published here.
+Your hosted workspace stays the same. Sign in again if prompted.
