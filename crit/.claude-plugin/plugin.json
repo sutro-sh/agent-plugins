@@ -1,7 +1,8 @@
 {
   "name": "crit",
-  "version": "0.9.1",
+  "version": "0.9.16",
   "description": "Get design guidance before building and review the result with Crit.",
+  "hooks": "./desktop/hooks.json",
   "author": {
     "name": "Sutro"
   }

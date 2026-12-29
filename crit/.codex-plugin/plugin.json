@@ -1,6 +1,6 @@
 {
   "name": "crit",
-  "version": "0.9.1",
+  "version": "0.9.16",
   "description": "Get design guidance before building and review the result with Crit.",
   "author": {
     "name": "Sutro"
@@ -15,7 +15,8 @@
     "developerName": "Sutro",
     "category": "Productivity",
     "defaultPrompt": [
-      "Review this page with Crit before you hand it over"
+      "Review this page with Crit before you hand it over",
+      "Help me create a starter rubric from my design feedback"
     ]
   }
 }
