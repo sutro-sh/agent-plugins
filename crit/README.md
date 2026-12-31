@@ -7,7 +7,11 @@ Review a design in Claude Code or Codex. Open your project, choose a page and te
 - In Claude Code, run `/plugin marketplace add sutro-sh/agent-plugins`, then `/plugin install crit` and `/reload-plugins`.
 - In Codex, run `codex plugin marketplace add sutro-sh/agent-plugins`. Open `/plugins` and select **Crit**, or run `codex plugin add crit --marketplace crit`. Restart Codex.
 
-Return to your original conversation. Use the built-in rubric locally or sign in through the browser to review with your workspace’s published Crit. Access to the hosted preview is by invitation. Hosted reviews send the screenshot and brief to Crit. A review alone leaves your source untouched.
+Return to your original conversation. You can use the built-in rubric locally without signing in.
+
+To review with your workspace’s published Crit, open `/mcp` in Claude Code and select **Crit**, or follow the Crit connection prompt in Codex. In the browser, sign in with Google and allow the plugin to connect. Signing in on the website alone doesn’t connect the plugin.
+
+The first time you sign in at [withcrit.com](https://withcrit.com), Crit creates a private workspace for you. Hosted reviews send the screenshot and brief to Crit. A review alone leaves your source untouched.
 
 ## Review a design
 
@@ -23,7 +27,7 @@ Compare two linked renders with **Before** and **After**. Switch between issues 
 
 Click the inline preview to comment. Crit outlines the smallest measured area at your click or drops a pin on the image. Click again to move it. The editor below the preview lets you change the target or choose **Whole design**. **Send to chat** shares the note in this conversation. Saving it to a workspace is a separate choice.
 
-Say “Crit on” for design guidance and automatic reviews in this chat. With feedback enabled, your comments and screenshots go to your workspace and may be visible to teammates. Say “Crit off” to stop.
+Say “Crit on” for design guidance and automatic reviews in this chat. With feedback enabled, Crit saves your comments and screenshots to the connected workspace. Teammates can see feedback saved in a shared workspace. Feedback in your personal workspace stays private. Say “Crit off” to stop.
 
 ## Create a starter rubric
 
@@ -38,4 +42,4 @@ If you installed `crit@sutro`, check that the old marketplace points to `sutro-s
 - In Claude Code, run `claude plugin uninstall --keep-data crit@sutro`, then `claude plugin marketplace remove sutro`.
 - In Codex, run `codex plugin remove crit@sutro`, then `codex plugin marketplace remove sutro`.
 
-Your hosted workspace stays the same. Sign in again if prompted.
+The plugin connects to your personal workspace at [withcrit.com](https://withcrit.com). If you used the Sutro team workspace, use your separate staff connection for team reviews. Switching marketplaces doesn’t move team critics or feedback into your personal workspace.
